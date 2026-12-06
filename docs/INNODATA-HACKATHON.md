@@ -1,0 +1,16 @@
+# Innodata AI Hackathon integration
+## Scope
+The Hackathon Hub adds a compulsory-repository workflow to the existing ForgeBench Stage 1-4 product. It is not a ground-up replacement. The  only accepted repository identifiers are:- `click` -> https://github.com/pallets/click- `zod` -> https://github.com/colinhacks/zod- `jsoncpp` -> https://github.com/open-source-parsers/jsoncppThe API rejects repository identifiers outside this allowlist. Imports are shallow clones of the default branch at import time. ForgeBench records the resolved 40-character commit SHA, checks that the commit object exists, and requires a clean working tree. That SHA becomes immutable task provenance.## Generated Harbor packageEach generated package contains the Harbor single-task layout:```texttasks/<task-id>/
+  task.toml
+  instruction.md
+  environment/
+    Dockerfile
+    visual-fixtures/config-contract.svg
+  tests/
+    test.sh
+    <language-specific contract test>
+  solution/
+    solve.sh
+    reference/<repository-specific implementation>
+```
+`task.toml` targets Harbor task schema version `1.0` and includes task, metadata, verifier, agent and environment sections. The package README  documents running an Oracle trial with Harbor 0.25.x:```bashharbor run -p tasks/<task-id> -a oracle```The generated `tests/test.sh` writes only `1` or `0` to `/logs/verifier/reward.txt`. Rich task context and the synthetic configuration schema graphic are separate from the reward value.## Repository adapters- Click: `ConfigPayloadType`, implemented with Click's `ParamType` API; tests cover defaults, type checks and strict unknown-key rejection.- Zod: `ForgeBenchConfigSchema`, implemented with Zod object/string/boolean/array validation and strict mode; tests cover defaults and invalid data.- JsonCpp: `parseForgeBenchConfig`, implemented using JsonCpp's reader/value APIs; tests cover JSON object validation, defaults and strict keys.The task is a deterministic repository-specific additive feature task. It is not described as arbitrary semantic understanding of every repository or as AI-authored task generation. LLM-authored task synthesis remains a future capability.## Baseline and task executionThe Dockerfile fetches the exact recorded commit SHA, checks out that commit detached, and verifies the resulting `HEAD` equals the recorded SHA. The agent environment is configured without internet access. Docker build access is still needed to fetch the pinned public source and install dependencies.The dashboard's repository import uses the ForgeBench host's `git` executable and network access. The local source snapshot is bounded for static dashboard analysis; Harbor's environment retrieves the complete repository at the pinned SHA. This separation avoids treating a bounded UI import as a full source mirror.## Validation statusLocal ForgeBench checks validate the allowlist, provenance guards, generated package structure, reward script contract, SVG fixture, archive integrity and API download path. Full Harbor 0.25.x `harbor run -a oracle`, Docker image builds, package-manager dependency installation, and physical Android acceptance must be performed on a supported host. This development environment did not have Docker or Harbor CLI available and could not reach GitHub directly, so those external execution checks are not claimed as passed.
