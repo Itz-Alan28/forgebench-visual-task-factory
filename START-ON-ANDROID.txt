@@ -1,0 +1,49 @@
+FORGEBENCH — ANDROID / TERMUX QUICK START (STAGE 4.1 v1.1.0)
+REQUIREMENTS
+- Termux with Node.js 22.5 or newer (Node 22 LTS recommended).
+- Python 3 is needed only for Python task synthesis verification.
+- Git is needed only for public GitHub repository imports.
+- No npm install is required; the app uses Node built-ins.
+1. Grant Termux storage permission once:
+   termux-setup-storage
+2. Install/update the tools:
+   pkg update
+   pkg install nodejs-lts python git unzip
+3. Extract the Stage 4 ZIP using Android My Files. Its outer folder is
+   ForgeBench_Stage4_v1.1.0_Hackathon_Edition and it contains the project folder
+   ForgeBench-Coding-Task-Factory.
+4. If extracted under Downloads, enter the project folder:
+   cd ~/storage/downloads/ForgeBench_Stage4_v1.1.0_Hackathon_Edition/ForgeBench-Coding-Task-Factory
+   If the folder name differs, run `cd ~/storage/downloads`, then `ls`, and
+   use the exact folder name displayed by Termux.
+5. Check Node.js (must be v22.5.0 or newer):
+   node -v
+6. Start ForgeBench:
+   npm start
+7. Keep Termux running. Open Chrome on the SAME phone and visit:
+   http://127.0.0.1:4173
+8. First use: Overview → Load sample codebase. For Stage 4 universal task
+   synthesis, select a JS/TS/Python project and tap Synthesize universal task.
+9. Verify source, scripts and tests from the project directory:
+   npm run check
+   npm test
+10. Stop the server by returning to Termux and pressing CTRL+C.
+STAGE 4 FEATURES
+- Stage 4 Lab: pre-flight diagnostics, SQLite-backed model leaderboard and
+  recent model history.
+- Universal synthesizer: deterministic additive task for JS/TS and Python
+  repositories. It is a safe generic utility task, not arbitrary domain-aware
+  AI synthesis.
+- AI diff viewer and leaderboard: real live results require server-side API
+  keys. Offline mock runs are labelled demonstration-only.
+- Benchmark export downloads dataset.jsonl and manifest.json separately.
+ANDROID LIMITATIONS
+- The local dashboard and trusted reference checks work without Docker.
+- Docker-based execution of untrusted candidate code requires a separate host
+  with Docker and the forgebench-runner:local image. Standard Termux does not
+  supply the supported runner.
+- Live Gemini/OpenAI model requests require keys configured on the server.
+- This is a local development tool; do not expose the app directly to the
+  public internet or treat this as a hardened multi-tenant sandbox.
+- Navigation is local and immediate. Server-Timing is included on responses;
+  execution time varies by project, phone and dependency availability.

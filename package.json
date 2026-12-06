@@ -1,0 +1,15 @@
+{
+  "name": "forgebench-coding-task-factory",
+  "version": "2.3.0",
+  "private": true,
+  "description": "ForgeBench Stage 5 Master v2.3.0 \u2014 Multimodal Visual & Coding Task Factory (Harbor v0.25.x)",
+  "engines": {
+    "node": ">=22.5"
+  },
+  "scripts": {
+    "start": "node server/index.js",
+    "dev": "node --watch server/index.js",
+    "test": "node --test",
+    "check": "node --check server/index.js && node --check server/analyzer.js && node --check server/intelligence.js && node --check  server/recipes.js && node --check server/runner.js && node --check server/zip-import.js && node --check server/stage2-recipes.js && node --check server/mutator.js && node --check server/quality.js && node --check server/multifile.js && node --check server/python-adapter.js && node --check server/git-import.js && node --check server/model-benchmark.js && node --check server/synthesizer.js && node --check server/diff.js && node --check server/zip-export.js && node --check server/hackathon.js && node --check server/store.js && node --check public/app.js && node --check server/master.js && node --check server/visual-factory.js && node --check server/visual-eval.js"
+  }
+}
