@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#111827">
+  <meta name="description" content="ForgeBench creates reproducible coding challenges from real codebases and verifies reference solutions with tests.">
+  <title>ForgeBench — Coding Task Factory</title>
+  <link rel="stylesheet" href="/styles.css">
+  <script defer src="/app.js"></script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="#home" aria-label="ForgeBench home">
+        <span class="brand-mark">F<span>.</span></span>
+        <span class="brand-name">ForgeBench<small>CODING TASK FACTORY</small></span>
+      </a>
+      <div class="workspace-switcher">
+        <span class="switcher-icon">◇</span>
+        <span><b>Local workspace</b><small>Personal benchmark lab</small></span>
+        <span class="chevron">v</span>
+      </div>
+      <div class="nav-label">WORKSPACE</div>
+      <nav class="main-nav" aria-label="Main navigation">
+        <button class="nav-item active" data-view="home"><span class="nav-icon">O</span>Overview</button>
+        <button class="nav-item" data-view="projects"><span class="nav-icon">◇</span>Codebases</button>
+        <button class="nav-item" data-view="intelligence"><span class="nav-icon">i</span>Intelligence</button>
+        <button class="nav-item" data-view="challenges"><span class="nav-icon">#</span>Challenges</button>
+        <button class="nav-item" data-view="validation"><span class="nav-icon">✓</span>Validation runs</button>
+        <button class="nav-item" data-view="stage4"><span class="nav-icon">S4</span>Stage 4 Lab</button>
+        <button class="nav-item" data-view="hackathon"><span class="nav-icon">H</span>Hackathon Hub</button>
+      </nav>
+      <div class="nav-label nav-label-bottom">FACTORY STATUS</div>
+      <div class="sidebar-status"><span class="status-dot"></span><span>Local engine ready</span><span class="mono">v1.1.0</span></div>
+      <div class="sidebar-footer">
+        <div class="avatar">FB</div>
+        <div><b>ForgeBench Lab</b><small>Local development</small></div>
+        <span class="more">•••</span>
+      </div>
+    </aside>
+    <main class="main-area">
+      <header class="topbar">
+        <div class="breadcrumbs"><span>Workspace</span><span class="crumb-sep">/</span><b id="crumbCurrent">Overview</b></div>
+        <div class="top-actions">
+          <span class="local-chip"><span class="status-dot"></span>Local runtime</span>
+          <button class="button button-secondary preflight-button" id="preflightButton" type="button">System pre-flight</button><button  class="icon-button" id="helpButton" title="How ForgeBench works" aria-label="How ForgeBench works">?</button>
+        </div>
+      </header>
+      <section class="view active" id="view-home">
+        <div class="page-heading">
+          <div>
+            <div class="eyebrow">REPRODUCIBLE SOFTWARE BENCHMARKS</div>
+            <h1>Build challenges that <em>prove</em> code works.</h1>
+            <p class="lead">Turn a real codebase into a clear engineering task, a trusted reference implementation, and a testable benchmark.</p>
+          </div>
+          <div class="heading-stamp"><span>FB</span><small>FACTORY<br>BUILD 002</small></div>
+        </div>
+        <div class="stats-grid">
+          <article class="stat-card"><div class="stat-top"><span>CODEBASES</span><span class="stat-symbol">◇</span></div><strong  id="statProjects">0</strong><small>Projects inspected</small></article>
+          <article class="stat-card"><div class="stat-top"><span>CHALLENGES</span><span class="stat-symbol">#</span></div><strong  id="statChallenges">0</strong><small>Tasks generated</small></article>
+          <article class="stat-card"><div class="stat-top"><span>VALIDATION RUNS</span><span class="stat-symbol">✓</span></div><strong  id="statRuns">0</strong><small>Reference checks recorded</small></article>
+          <article class="stat-card stat-accent"><div class="stat-top"><span>VERIFIED REFERENCES</span><span 
+class="stat-symbol">*</span></div><strong id="statVerified">0</strong><small>Passing reference builds</small></article>
+        </div>
+        <div class="section-row">
+          <div><div class="eyebrow">START WITH A CODEBASE</div><h2>Bring a project into the factory</h2></div>
+          <span class="section-note">Choose a sample or inspect your own source</span>
+        </div>
+        <div class="intake-grid">
+          <article class="intake-card sample-card">
+            <div class="card-kicker"><span class="mini-icon">◇</span><span class="tag tag-green">READY TO USE</span></div>
+            <h3>Mini Shop Cart</h3>
+            <p>A small JavaScript cart module for the original twelve task recipes. A second modular demo lets you explore Stage 3 dependency  intelligence.</p>
+            <div class="sample-meta"><span>JS / CommonJS</span><span>12 task recipes</span><span>3 files</span><span>+ modular demo</span></div>
+            <button class="button button-primary" id="loadSampleButton">Load sample codebase <span>→</span></button><button class="text-button  sample-secondary" id="loadModularSampleButton" type="button">Load modular architecture demo →</button><button class="text-button sample-secondary" id="loadPythonSampleButton" type="button">Load Python Mini Cart →</button>
+          </article>
+          <article class="intake-card upload-card">
+            <div class="card-kicker"><span class="mini-icon">↑</span><span class="tag">YOUR CODEBASE</span></div>
+            <h3>Inspect a local project</h3>
+            <p>Select a project folder. ForgeBench reads text source files and analyzes its structure without executing the uploaded code.</p>
+            <label class="dropzone" for="projectFolderInput" id="dropzone">
+              <span class="upload-glyph">↑</span>
+              <b>Choose a project folder</b>
+              <small>JavaScript, TypeScript, Python and common text files · up to 2 MB</small>
+              <span class="button button-secondary">Browse project folder</span>
+            </label>
+            <div class="individual-upload"><input type="file" id="projectFilesInput" multiple hidden><button class="text-button"  id="chooseFilesButton" type="button">Or choose source files individually</button></div>
+            <div class="individual-upload zip-upload"><input type="file" id="projectZipInput" accept=".zip,application/zip" hidden><button  class="text-button" id="chooseZipButton" type="button">Import a ZIP repository archive</button><small>Safe extraction · 2 MB ZIP limit · no uploaded code is executed</small></div>
+            <input type="file" id="projectFolderInput" webkitdirectory directory multiple hidden>
+            <div class="github-import"><label class="field"><span>PUBLIC GITHUB REPOSITORY</span><input id="githubRepoUrl" type="url"  placeholder="https://github.com/owner/repository"></label><button class="button button-secondary" id="importGithubButton" type="button">Shallow-clone GitHub repository</button><small>Public GitHub HTTPS repositories only · shallow clone · bounded text import</small></div><div class="upload-feedback" id="uploadFeedback" aria-live="polite"></div>
+          </article>
+        </div>
+        <div class="section-row generator-row">
+          <div><div class="eyebrow">TASK GENERATION</div><h2>Configure your first challenge</h2></div>
+          <span class="section-note">Deterministic by seed · inspect before validating</span>
+        </div>
+        <article class="generator-card">
+          <div class="generator-intro"><span class="step-number">01</span><div><h3>Challenge recipe</h3><p>Select what kind of engineering work the task should represent.</p></div></div>
+          <div class="form-grid">
+            <label class="field"><span>ACTIVE CODEBASE</span><select id="projectSelect"><option value="">Load or import a codebase  first</option></select></label>
+            <label class="field"><span>TASK CATEGORY</span><select id="kindSelect"><option value="auto">Auto-select compatible  recipe</option><option value="feature">Feature development</option><option value="bugfix">Bug fixing</option><option value="refactor">Refactoring</option></select></label>
+            <label class="field"><span>DIFFICULTY TARGET</span><select id="difficultySelect"><option value="easy">Easy</option><option  value="medium" selected>Medium</option><option value="hard">Hard</option></select></label>
+            <label class="field"><span>REPRODUCIBILITY SEED</span><input id="seedInput" value="forgebench-demo" maxlength="80" placeholder="e.g. cart-run-001"></label>
+          </div>
+          <div class="generator-footer"><div class="seed-note"><span class="seed-icon">⟲</span><span>Same project + recipe + seed = same  challenge identity. The generator prefers the selected difficulty and displays the recipe’s actual difficulty when it must fall back.</span></div><div class="generator-actions"><button class="button button-secondary" id="benchmarkProofButton" type="button" disabled>Repeatability &amp; variety proof</button><button class="button button-secondary" id="generateMultiFileButton" type="button" disabled>Generate multi-file task</button><button class="button button-secondary" id="synthesizeButton" disabled>Synthesize universal task</button><button class="button button-primary button-large" id="generateButton" disabled>Generate coding challenge <span>→</span></button></div></div>
+        </article>
+        <div class="panel proof-summary" id="benchmarkProofSummary" hidden aria-live="polite"></div>
+        <div class="section-row recent-row"><div><div class="eyebrow">RECENT ACTIVITY</div><h2>Latest from the factory</h2></div><button  class="text-button" data-go="challenges">View all challenges →</button></div>
+        <div class="activity-list" id="recentActivity"><div class="empty-state compact"><span>~</span><p>Your generated challenges will appear  here.</p></div></div>
+      </section>
+      <section class="view" id="view-projects">
+        <div class="page-heading compact-heading"><div><div class="eyebrow">SOURCE INVENTORY</div><h1>Codebases</h1><p class="lead">Inspect what the factory knows about each project before creating tasks.</p></div></div>
+        <div class="project-list" id="projectList"></div>
+      </section>
+      <section class="view" id="view-intelligence">
+        <div class="page-heading compact-heading"><div><div class="eyebrow">STATIC REPOSITORY INTELLIGENCE</div><h1>See inside your  codebase.</h1><p class="lead">Explore module dependencies, hotspots, maintenance signals and practical next steps. Source files are inspected, never executed.</p></div></div>
+        <article class="panel intelligence-control">
+          <label class="field"><span>ACTIVE CODEBASE</span><select id="intelligenceProjectSelect"><option value="">Load or import a codebase  first</option></select></label>
+          <div class="intelligence-actions"><p class="method-note">Stage 3 analysis is explainable and local. It does not require an AI key or  send your source to an external service.</p><button class="button button-primary" id="analyzeIntelligenceButton" disabled>Analyze repository <span>→</span></button></div>
+        </article>
+        <div id="intelligenceResults"><div class="empty-state"><span>i</span><p>Choose a codebase and run Repository Intelligence to see its  architecture report.</p></div></div>
+      </section>
+      <section class="view" id="view-challenges">
+        <div class="page-heading compact-heading"><div><div class="eyebrow">TASK LIBRARY</div><h1>Challenges</h1><p class="lead">A repeatable  collection of requirements, reference code and verification evidence.</p></div><button class="button button-primary" data-go="home">+ Generate challenge</button></div>
+        <div class="history-toolbar"><input type="search" class="history-search" id="challengeSearch" placeholder="Search by title, recipe, tag or project…" aria-label="Search challenge history"><span id="challengeCount" class="section-note"></span></div>
+        <div class="challenge-list" id="challengeList"></div>
+      </section>
+      <section class="view" id="view-validation">
+        <div class="page-heading compact-heading"><div><div class="eyebrow">EVIDENCE LOG</div><h1>Validation runs</h1><p class="lead">See  whether the original baseline fails and the trusted reference solution passes.</p></div></div>
+        <div class="validation-list" id="validationList"></div>
+      </section>
+      <section class="view" id="view-hackathon">
+        <div class="page-heading compact-heading"><div><div class="eyebrow">INNODATA AI HACKATHON · HARBOR 0.25.x</div><h1>Repository-to-task  workbench.</h1><p class="lead">Import only the three compulsory repositories, freeze a verified Git baseline, and export a Harbor-compatible task package with a reference solution, verifier and synthetic visual fixture.</p></div></div>
+        <section class="panel hackathon-panel">
+          <div class="panel-heading"><h3>1 · Select a compulsory repository</h3><small>ALLOWLIST ENFORCED</small></div>
+          <div class="hackathon-controls"><label class="field"><span>HACKATHON REPOSITORY</span><select id="hackathonRepositorySelect"><option  value="">Loading compulsory repositories…</option></select></label><button class="button button-primary" id="hackathonImportButton" type="button">Clone &amp; verify baseline</button></div>
+          <p class="method-note">The import runs Git on the machine hosting ForgeBench. It records the full commit SHA, verifies that object  exists, and checks that the cloned working tree is clean. The imported text snapshot is bounded for dashboard analysis; Harbor's Docker build fetches the full repository at that exact SHA.</p>
+          <div id="hackathonBaseline" class="hackathon-baseline"><div class="empty-state compact"><p>No compulsory repository imported  yet.</p></div></div>
+        </section>
+        <section class="panel hackathon-panel">
+          <div class="panel-heading"><h3>2 · Generate a Harbor task bundle</h3><small>PINNED BASELINE · REFERENCE · VERIFIER</small></div>
+          <div class="hackathon-controls"><label class="field"><span>TASK TITLE</span><input id="hackathonTaskTitle" maxlength="100"  placeholder="Use repository-specific suggested task"></label><label class="field"><span>DETERMINISTIC SEED</span><input id="hackathonTaskSeed" maxlength="80" value="forgebench-innodata-001"></label></div>
+          <button class="button button-primary" id="hackathonExportButton" type="button" disabled>Generate &amp; download Harbor task  ZIP</button>
+          <div id="hackathonExportFeedback" class="upload-feedback" aria-live="polite"></div>
+          <div class="method-note">Each package contains task.toml, instruction.md, environment/Dockerfile, tests/test.sh, a reference solve.sh and a generated SVG visual fixture. The verifier writes binary reward 0 or 1 to Harbor's standard reward path.</div>
+        </section>
+        <section class="panel hackathon-panel">
+          <div class="panel-heading"><h3>3 · Validation and submission checks</h3><small>NO FALSE GREEN CHECKS</small></div>
+          <div class="hackathon-checklist">
+            <div><b>Repository allowlist</b><span>Enforced by the API</span></div>
+            <div><b>Commit provenance</b><span>Full SHA + git object verification + clean tree</span></div>
+            <div><b>Harbor layout</b><span>Standard task directories and v0.25.x-compatible config target</span></div>
+            <div><b>Reward contract</b><span>tests/test.sh emits exactly 0 or 1</span></div>
+            <div><b>External execution</b><span>Must still be run with Harbor 0.25.x and Docker on a supported host</span></div>
+          </div>
+        </section>
+      </section>
+      <section class="view" id="view-stage4">
+        <div class="page-heading compact-heading"><div><div class="eyebrow">STAGE 4 · ADVANCED RELEASE</div><h1>Advanced engineering lab.</h1><p class="lead">Universal repository synthesis, persistent model evidence, dataset provenance and live system diagnostics.</p></div></div>
+        <div class="stage4-toolbar"><span class="section-note">Live checks are read-only. Missing optional dependencies do not stop the local  dashboard.</span><div><button class="button button-secondary" id="refreshDiagnosticsButton" type="button">Refresh diagnostics</button><button class="button button-primary" id="exportBenchmarkButton" type="button">Export benchmark bundle</button></div></div>
+        <div class="stage4-grid">
+          <section class="panel"><div class="panel-heading"><h3>System pre-flight diagnostics</h3><small>RUNTIME READINESS</small></div><div  id="diagnosticsPanel"><div class="empty-state compact"><p>Loading dependency checks…</p></div></div></section>
+          <section class="panel"><div class="panel-heading"><h3>Persistent model leaderboard</h3><small>CROSS-CHALLENGE</small></div><div  id="modelLeaderboard"><div class="empty-state compact"><p>No model runs saved yet. Compare models from a challenge to begin.</p></div></div></section>
+        </div>
+        <section class="panel"><div class="panel-heading"><h3>Recent model benchmark history</h3><small>SQLITE PERSISTENCE</small></div><div  id="modelRunHistory"><div class="empty-state compact"><p>Model benchmark history will appear here.</p></div></div></section>
+        <section class="panel"><div class="panel-heading"><h3>Universal repository synthesizer</h3><small>JAVASCRIPT · TYPESCRIPT ·  PYTHON</small></div><p class="method-note">Select any imported JavaScript, TypeScript or Python repository on the Overview page, then generate a deterministic additive task informed by static repository intelligence. Existing application code is not imported by the generated test contract.</p><button class="button button-primary" data-go="home" type="button">Choose repository and synthesize a task</button></section>
+        <section class="panel" id="stage5VisualFactoryPanel">
+          <div class="panel-heading"><h3>Stage 5 · Visual Task Factory &amp; Image Verifier</h3><small>CHALLENGE 02 · HARBOR v0.25.x</small></div>
+          <p class="method-note">Generate seeded synthetic visual tasks (architecture diagrams, quantitative charts, UI wireframes, and repository contracts) with verifiable ground truth and automated AI accuracy scoring.</p>
+          <div class="stage4-toolbar">
+            <div>
+              <select id="visualCategorySelect" aria-label="Visual task category">
+                <option value="architecture-diagram">Architecture &amp; Dataflow Diagram QA</option>
+                <option value="chart-reading">Quantitative Chart &amp; Threshold Reading</option>
+                <option value="ui-wireframe">UI Wireframe &amp; State Extraction</option>
+                <option value="repo-contract">Repository Schema Visual Contract</option>
+                <option value="spatial-grid">Spatial Grid &amp; Bounding-Box Localization</option>
+                <option value="ocr-invoice">Synthetic Document OCR &amp; Line-Item Totals</option>
+                <option value="adversarial-robustness">Adversarial Rotation &amp; Contrast Robustness</option>
+                <option value="diff-visual">Visual State Diff &amp; Regression Detection</option>
+              </select>
+              <select id="visualDifficultySelect" aria-label="Visual task difficulty">
+                <option value="easy">Easy</option>
+                <option value="medium" selected>Medium</option>
+                <option value="hard">Hard</option>
+              </select>
+              <input id="visualSeedInput" type="text" value="forgebench-visual-001" placeholder="Visual seed" aria-label="Visual task seed" />
+            </div>
+            <div>
+              <button class="button button-primary" id="generateVisualTaskButton" type="button">Generate Visual Task</button>
+              <button class="button button-secondary" id="exportVisualHarborButton" type="button">Export Visual Harbor ZIP</button>
+              <button class="button button-secondary" id="exportAllThreeReposButton" type="button">Export 3-Repo Harbor ZIP</button>
+            </div>
+          </div>
+          <div id="visualTaskPreview" style="margin-top:14px;"><div class="empty-state compact"><p>Click <b>Generate Visual Task</b> to render a synthetic SVG task and ground-truth verifier.</p></div></div>
+          <div style="margin-top:12px;">
+            <textarea id="visualPredictionInput" rows="4" style="width:100%;font-family:monospace;" placeholder='Paste AI model JSON prediction here, or click Test Oracle / Test Weak Baseline...'></textarea>
+            <div style="margin-top:8px;display:flex;gap:8px;flex-wrap:wrap;">
+              <button class="button button-primary" id="verifyVisualPredictionButton" type="button">Verify AI Prediction</button>
+              <button class="button button-secondary" id="testVisualOracleButton" type="button">Test Oracle Answer</button>
+              <button class="button button-secondary" id="testVisualBaselineButton" type="button">Test Weak Baseline</button>
+              <button class="button button-primary" id="runVisualPipelineButton" type="button">Run 7-Agent Pipeline &amp; Compare Models</button>
+            </div>
+          </div>
+          <div id="visualVerificationResult" style="margin-top:12px;"></div>
+        </section>
+      </section>
+      <section class="view" id="view-challenge-detail">
+        <div class="detail-back"><button class="text-button" data-go="challenges">← Back to challenges</button><span id="detailId" class="mono  muted"></span></div>
+        <div id="challengeDetail"></div>
+      </section>
+      <footer class="main-footer"><span>FORGEBENCH <b>·</b> CODING TASK FACTORY</span><span>Generated tasks are proposals. Verification evidence is separate and explicit.</span></footer>
+    </main>
+  </div>
+  <dialog id="helpDialog" class="help-dialog">
+    <form method="dialog"><button class="dialog-close" aria-label="Close">×</button></form>
+    <div class="eyebrow">THE FACTORY LOOP</div><h2>From source code to verified benchmark</h2>
+    <ol class="help-steps"><li><b>Inspect</b><span>Read a project and detect supported structures. Uploaded code is not executed during  analysis.</span></li><li><b>Generate</b><span>Create a task with requirements, acceptance criteria, a deterministic seed and a reference implementation.</span></li><li><b>Verify</b><span>Run the same tests against the trusted baseline and reference. The baseline should fail; the reference should pass.</span></li><li><b>Evaluate</b><span>Submitted untrusted code requires the optional Docker sandbox. ForgeBench never executes uploads directly on the host.</span></li></ol>
+    <form method="dialog"><button class="button button-primary">Got it</button></form>
+  </dialog>
+  <div class="toast-region" id="toastRegion" aria-live="polite"></div>
+</body>
+</html>
